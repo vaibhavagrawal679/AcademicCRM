@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   AcademiaCRM Global Design System
+   ============================================================ */
+
+:root {
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ---- Selection ---- */
+::selection { background: rgba(124, 58, 237, 0.3); color: #fff; }
+
+/* ---- Custom Grid & Light effects ---- */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* ---- Glass card utility ---- */
+@layer components {
+  .glass-card {
+    @apply bg-slate-900/40 backdrop-blur-md border border-slate-700/40 rounded-2xl shadow-xl shadow-slate-950/20;
+  }
+  .glass-card-light {
+    @apply bg-white/70 backdrop-blur-md border border-slate-200/60 rounded-2xl shadow-lg;
+  }
+
+  /* ---- Sidebar nav items ---- */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 text-sm font-medium
+           transition-all duration-300 cursor-pointer select-none border border-transparent;
+  }
+  .nav-item:hover {
+    @apply bg-slate-800/50 text-slate-200 border-slate-700/30;
+  }
+  .nav-item.active {
+    @apply bg-gradient-to-r from-violet-600/90 to-indigo-600/90 text-white shadow-lg shadow-violet-600/20 border-violet-500/30;
+  }
+  .nav-item.active svg {
+    @apply text-white;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold
+           transition-all duration-300 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-500 hover:to-indigo-500 active:scale-98 shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/35;
+  }
+  .btn-secondary {
+    @apply btn bg-slate-800 text-slate-200 hover:bg-slate-700 active:scale-98 border border-slate-700/80;
+  }
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-rose-600 to-red-600 text-white hover:from-rose-500 hover:to-red-500 active:scale-98 shadow-lg shadow-rose-600/20;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs rounded-lg;
+  }
+  .btn-icon {
+    @apply btn p-2.5 rounded-xl;
+  }
+
+  /* ---- Form controls ---- */
+  .form-input {
+    @apply w-full bg-slate-900/50 border border-slate-700 text-slate-100 rounded-xl px-4 py-2.5 text-sm
+           placeholder:text-slate-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15
+           transition-all duration-300;
+  }
+  .form-select {
+    @apply form-input appearance-none cursor-pointer;
+  }
+  .form-label {
+    @apply block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2;
+  }
+
+  /* ---- Table ---- */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead tr {
+    @apply border-b border-slate-800;
+  }
+  .data-table th {
+    @apply text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-4;
+  }
+  .data-table tbody tr {
+    @apply border-b border-slate-800/50 hover:bg-slate-800/20 transition-colors duration-200;
+  }
+  .data-table td {
+    @apply px-5 py-4 text-slate-300;
+  }
+
+  /* ---- KPI card ---- */
+  .kpi-card {
+    @apply glass-card p-6 flex flex-col gap-4 transition-all duration-300 hover:border-violet-500/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-600/5;
+  }
+
+  /* ---- Kanban column ---- */
+  .kanban-col {
+    @apply flex flex-col gap-3 min-w-[240px] max-w-[280px] flex-shrink-0;
+  }
+  .kanban-col-header {
+    @apply flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider;
+  }
+  .kanban-card {
+    @apply glass-card p-4 cursor-grab active:cursor-grabbing transition-all duration-200
+           hover:border-brand-500/40 hover:shadow-lg hover:shadow-brand-600/10;
+  }
+
+  /* ---- Badge utilities ---- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border;
+  }
+
+  /* ---- Page header ---- */
+  .page-header {
+    @apply flex items-center justify-between mb-8;
+  }
+  .page-title {
+    @apply text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-slate-100 to-slate-300;
+  }
+
+  /* ---- Modal overlay ---- */
+  .modal-overlay {
+    @apply fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4;
+  }
+  .modal-content {
+    @apply glass-card w-full max-w-xl max-h-[90vh] overflow-y-auto animate-fade-in border border-slate-700/50;
+  }
+
+  /* ---- Score ring ---- */
+  .score-ring {
+    @apply relative flex items-center justify-center rounded-full border-4;
+  }
+}
+
+/* ---- Animated gradient background for auth pages ---- */
+.auth-bg {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #1E3A8A 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-bg::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.auth-bg::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
+  bottom: -100px;
+  left: -100px;
+  border-radius: 50%;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ---- Shimmer loading ---- */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(to right, #1e293b 8%, #334155 18%, #1e293b 33%);
+  background-size: 1000px 100%;
+}
+
+/* ---- Recharts overrides ---- */
+.recharts-text { fill: #94a3b8 !important; }
+.recharts-cartesian-axis-tick-value { fill: #64748b !important; font-size: 11px; }
+.recharts-legend-item-text { color: #94a3b8 !important; font-size: 12px; }
+.recharts-tooltip-wrapper { border: none !important; }
+
+/* ---- Notification dot ---- */
+@keyframes ping-once {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+}
+.notification-dot { animation: ping-once 1.5s ease-in-out 3; }
+
+/* ---- Pipeline progress bar ---- */
+.pipeline-progress {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #2563EB, #7C3AED);
+}
+
+/* ---- AI insight card shimmer border ---- */
+.ai-card {
+  position: relative;
+  border-radius: var(--radius);
+}
+.ai-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #2563EB, #7C3AED, #06B6D4);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ai-card:hover::before { opacity: 1; }
